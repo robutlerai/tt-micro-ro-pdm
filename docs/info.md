@@ -42,24 +42,33 @@ None required for the ring oscillator and the signature. A frequency counter or 
 
 ## Results
 
-Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane 3.0.14, sky130A,
-sky130_fd_sc_hd cells).
+Designed with REDA on Robutler (https://robutler.ai): synthesis, floorplan, power grid, placement, clock tree, routing,
+extraction, timing, DRC and LVS are REDA's own (sky130A, sky130_fd_sc_hd cells), and the GDS is submitted as it came out of
+REDA. Tiny Tapeout's precheck is Tiny Tapeout's own.
 
 | Check | Result |
 |---|---|
 | cocotb tests, RTL | 5 of 5 pass (reset values; LFSR and MISR after 1, 10, 100, 300 and 1000 steps; ones per 256 clocks equal X for X = 0, 1, 64, 128, 200, 255; pulse spread at X = 128 and 64; ring count) |
-| cocotb tests, gate-level netlist after layout | 5 of 5 pass (the running ring oscillator is checked at RTL only, see below) |
-| Tiny Tapeout precheck (tt-support-tools, local run) | pass, 17 checks, 0 failures, 0 errors |
-| Magic DRC / LVS / antenna | 0 / 0 / 0 errors |
-| Setup slack, 20 ns clock constraint | +7.64 ns worst (ss, 100 C, 1.60 V); +9.67 ns (tt, 25 C, 1.80 V); +10.47 ns (ff, -40 C, 1.95 V) |
-| Hold slack | +0.108 ns worst (ff, -40 C, 1.95 V); +0.32 ns (tt, 25 C, 1.80 V); +0.88 ns (ss, 100 C, 1.60 V) |
+| cocotb tests, gate-level netlist of REDA's layout | 5 of 5 pass (the running ring oscillator is checked at RTL only, see below) |
+| Tiny Tapeout precheck (tt-support-tools 21568ef7, local run) | pass, 17 checks, 0 failures, 0 errors; Magic DRC count 0 |
+| DRC (REDA) | clean, 436 of 436 rule records evaluated |
+| LVS (REDA) | match, certified, 2,006 devices |
+| Routing | 228 of 228 nets, top layer met3, antenna clean |
+| Setup slack, 10 ns clock, tt 25 C 1.80 V, extracted parasitics with crosstalk | +7.18 ns worst |
+| Hold slack, same conditions, inputs 2 ns after the clock edge | +0.454 ns worst |
+
+Timing was run at the typical corner only. With the inputs changing exactly at the clock edge, 25 paths from the input pins
+(the reset input among them) miss hold by up to 0.206 ns; Tiny Tapeout's standard flow assumes an input delay of 20 % of the
+clock period, under which they pass. The ring oscillator is cut at one gate input for timing and is not timed as an
+oscillator.
 
 | Area | Value |
 |---|---|
-| Die (micro tile) | 70.38 x 51.68 um (3,637 um2), core 2,999 um2 |
-| Standard cells | 259 placed, 2,650 um2, 88.4 % of the core |
+| Die (micro tile) | 70.38 x 51.68 um (3,637 um2), core 64.86 x 46.24 um (2,999 um2), 17 rows |
+| Standard cells | 212 after synthesis; 444 placed instances with taps, decaps and fill; logic, flops and clock buffers 1,984 um2, 66.2 % of the core |
 | Flip-flops | 39 (6 divider, 8 ring count, 8 LFSR and X, 8 MISR, 8 accumulator, 1 PDM) |
 | Ring oscillator | 1 nand2_1 and 30 inv_1 cells, kept as instantiated |
+| Power grid | met2 VPWR and VGND pairs at each end of the core, four met3 stripes as the power pins |
 
 The gate-level simulation cannot run the ring oscillator: the cell models give logic cells zero delay, so an enabled ring
 never lets simulated time advance. The gate-level test checks the stopped ring and the readout; the RTL test checks the
@@ -70,4 +79,4 @@ are calculated from the pulse spacing at a 10 MHz clock, not measured.
 
 ![ro pdm layout](images/ro-pdm-layout.png)
 
-*Layout of the micro tile (70.38 x 51.68 um), rendered by Tiny Tapeout's flow (LibreLane 3.0.14) on a local run of the same sources.*
+*Layout of the micro tile (70.38 x 51.68 um) as REDA made it, all layers, rendered with KLayout from gds/tt_um_robutler_ro_pdm.gds.*

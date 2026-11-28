@@ -1,0 +1,13 @@
+This project was started from the Tiny Tapeout digital template.
+
+  https://github.com/TinyTapeout/ttsky-verilog-template at commit a42e6662fab316e93b4e26399e21d41664a460b7
+  for shuttle ttsky26e (Tiny Tapeout SKY 26e, sky130A)
+  template licence: Apache-2.0 (see LICENSE)
+
+Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. The files under test/, docs/ and .github/ are the template's own;
+info.yaml, src/project.v carry the project's fields.
+
+Hardened by REDA, this browser: gds/tt_um_robutler_ro_pdm.gds, lef/tt_um_robutler_ro_pdm.lef and gl/tt_um_robutler_ro_pdm.v are that layout, its LEF and its powered
+gate-level netlist. Tiny Tapeout's custom GDS action (.github/workflows/gds.yaml) takes them as they are: nothing is built
+again from src/, which holds the RTL the layout was made from. src/config.json, the configuration of the flow that would
+have rebuilt it, is not in this repository.

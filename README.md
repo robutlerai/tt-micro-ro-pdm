@@ -4,7 +4,7 @@
 
 A Tiny Tapeout micro tile with three functions: an enable-gated 31-stage ring oscillator with a divide-by-64 output and an 8-bit edge counter, an 8-bit LFSR pattern generator with an 8-bit MISR signature, and an 8-bit sigma-delta PDM DAC. Expected values are in the datasheet.
 
-Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane).
+Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is submitted as a custom GDS.
 
 - Datasheet: [docs/info.md](docs/info.md)
 - Design: [src/project.v](src/project.v)
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 make            # RTL
 ```
 
-The gate-level test runs in the GitHub `gds` workflow on the hardened netlist.
+The gate-level test runs locally on REDA's netlist: `cp ../gl/tt_um_robutler_ro_pdm.v gate_level_netlist.v && make GATES=yes` (needs `PDK_ROOT` with sky130A).
 
 ## About Tiny Tapeout
 
