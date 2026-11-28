@@ -1,0 +1,56 @@
+# Tiny Tapeout project information
+project:
+  title:        "Ring oscillator, LFSR/MISR and PDM DAC"      # Project title
+  author:       "Robutler"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Enable-gated ring oscillator with an edge counter, an 8-bit LFSR and MISR, and an 8-bit sigma-delta PDM and PWM DAC"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # A micro tile: clk, rst_n, ui_in and uo_out only, placed four to a 1x1 container tile.
+  tiles: "micro"
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_robutler_ro_pdm"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "MODE0: mode select bit 0"
+  ui[1]: "MODE1: mode select bit 1"
+  ui[2]: ""
+  ui[3]: "RO_EN: run the ring oscillator"
+  ui[4]: "STEP: step LFSR and MISR (modes 0 to 2) or shift X in (mode 3), each clock"
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: "XIN: serial data for X, MSB first"
+
+  # Outputs
+  uo[0]: "D0 / PDM (mode 3)"
+  uo[1]: "D1 / PDM inverted (mode 3)"
+  uo[2]: "D2"
+  uo[3]: "D3"
+  uo[4]: "D4"
+  uo[5]: "D5"
+  uo[6]: "D6"
+  uo[7]: "D7 / RO_DIV (mode 3)"
+
+  # Bidirectional pins (a micro tile has none)
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
