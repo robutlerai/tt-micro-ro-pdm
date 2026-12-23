@@ -4,7 +4,7 @@
 
 A Tiny Tapeout micro tile with three functions: an enable-gated 31-stage ring oscillator with a divide-by-64 output and an 8-bit edge counter, an 8-bit LFSR pattern generator with an 8-bit MISR signature, and an 8-bit sigma-delta PDM DAC. Expected values are in the datasheet.
 
-Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is submitted as a custom GDS.
+Designed with REDA on Robutler (https://robutler.ai). The layout is REDA's own and is a custom GDS.
 
 - Datasheet: [docs/info.md](docs/info.md)
 - Design: [src/project.v](src/project.v)

@@ -42,24 +42,23 @@ None required for the ring oscillator and the signature. A frequency counter or 
 
 ## Results
 
-Designed with REDA on Robutler (https://robutler.ai): synthesis, floorplan, power grid, placement, clock tree, routing,
-extraction, timing, DRC and LVS are REDA's own (sky130A, sky130_fd_sc_hd cells), and the GDS is submitted as it came out of
-REDA. Tiny Tapeout's precheck is Tiny Tapeout's own.
+Designed with REDA on Robutler (https://robutler.ai). Yosys reads the Verilog and turns it into logic; from there on, logic
+optimisation and mapping, floorplan, power grid, placement, clock tree, routing and DRC are REDA's own (sky130A,
+sky130_fd_sc_hd cells), and the GDS is as it came out of REDA. Tiny Tapeout's precheck is Tiny Tapeout's own.
 
 | Check | Result |
 |---|---|
 | cocotb tests, RTL | 5 of 5 pass (reset values; LFSR and MISR after 1, 10, 100, 300 and 1000 steps; ones per 256 clocks equal X for X = 0, 1, 64, 128, 200, 255; pulse spread at X = 128 and 64; ring count) |
 | cocotb tests, gate-level netlist of REDA's layout | 5 of 5 pass (the running ring oscillator is checked at RTL only, see below) |
 | Tiny Tapeout precheck (tt-support-tools 21568ef7, local run) | pass, 17 checks, 0 failures, 0 errors; Magic DRC count 0 |
-| DRC (REDA) | clean, 436 of 436 rule records evaluated |
-| LVS (REDA) | match, certified, 2,006 devices |
+| DRC (REDA) | No findings: all 436 checks of our rule set that apply were evaluated on the published layout. 292 of them had nothing to judge there, and two are judged by our own reading of the manual (difftap.2a and licon.16). 45 rules of the manual have no check in our set; guidelines and rules for other processes are not counted |
+| LVS (magic, netgen) | The published layout matches the published netlist, compared down to transistors. Well taps and fill cells have no transistor and are not part of this comparison |
 | Routing | 228 of 228 nets, top layer met3, antenna clean |
-| Setup slack, 10 ns clock, tt 25 C 1.80 V, extracted parasitics with crosstalk | +7.18 ns worst |
-| Hold slack, same conditions, inputs 2 ns after the clock edge | +0.454 ns worst |
+| Timing (REDA), typical corner, extracted parasitics with crosstalk | not proven: we have found no record of the run. Crosstalk from the running ring oscillator was not judged |
 
 Timing was run at the typical corner only. With the inputs changing exactly at the clock edge, 25 paths from the input pins
-(the reset input among them) miss hold by up to 0.206 ns; Tiny Tapeout's standard flow assumes an input delay of 20 % of the
-clock period, under which they pass. The ring oscillator is cut at one gate input for timing and is not timed as an
+(the reset input among them) miss hold by up to 0.206 ns in the same run, of which we have found no record; Tiny Tapeout's
+standard flow assumes an input delay of 20 % of the clock period, under which they pass. The ring oscillator is cut at one gate input for timing and is not timed as an
 oscillator.
 
 | Area | Value |
