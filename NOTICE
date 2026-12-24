@@ -4,10 +4,19 @@ This project was started from the Tiny Tapeout digital template.
   for shuttle ttsky26e (Tiny Tapeout SKY 26e, sky130A)
   template licence: Apache-2.0 (see LICENSE)
 
-Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. The files under test/, docs/ and .github/ are the template's own;
-info.yaml, src/project.v carry the project's fields.
+Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. These files equal the template's: .devcontainer/Dockerfile,
+.devcontainer/copy_tt_support_tools.sh, .devcontainer/devcontainer.json, .github/workflows/test.yaml, .gitignore,
+.vscode/extensions.json, .vscode/settings.json, test/README.md, test/requirements.txt and test/tb.gtkw. All other files are
+changed from the template or were written for this project.
 
 Hardened by REDA, this browser: gds/tt_um_robutler_ro_pdm.gds, lef/tt_um_robutler_ro_pdm.lef and gl/tt_um_robutler_ro_pdm.v are that layout, its LEF and its powered
 gate-level netlist. Tiny Tapeout's custom GDS action (.github/workflows/gds.yaml) takes them as they are: nothing is built
 again from src/, which holds the RTL the layout was made from. src/config.json, the configuration of the flow that would
 have rebuilt it, is not in this repository.
+
+Copyright 2026 Robutler for the files written for this project and for our changes.
+
+This repository contains a layout and a netlist built with cells of the SKY130 process kit (library sky130_fd_sc_hd):
+gds/tt_um_robutler_ro_pdm.gds and gl/tt_um_robutler_ro_pdm.v.
+The kit and its cells: Copyright 2020 The SkyWater PDK Authors, licensed under the Apache License, Version 2.0 (see LICENSE).
+Source: https://github.com/google/skywater-pdk
